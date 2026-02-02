@@ -41,20 +41,20 @@ input, button {
 
 <h2>คำนวณความคลาดเคลื่อน</h2>
 
-<label>1. จำนวนที่ผลิตได้จากหน้าจอเครื่อง (ช่อง)</label>
+<label>1. จำนวนที่ผลิตได้จากหน้าจอเครื่อง (ซอง)</label>
 <input type="number" id="machine" placeholder="เช่น 10000">
 
-<label>2. จำนวนของดีหลังแพ็ค (ช่อง)</label>
+<label>2. จำนวนของดีหลังแพ็ค (ซอง)</label>
 <input type="number" id="good" placeholder="เช่น 9800">
 
-<label>3. จำนวนของเสียหลังแพ็ค (ช่อง)</label>
+<label>3. จำนวนของเสียหลังแพ็ค (ซอง)</label>
 <input type="number" id="waste" placeholder="เช่น 150">
 
 <button onclick="calculateDiff()">คำนวณ</button>
 
 <div id="result" class="result">
-  <p>นับจริง (ดี + เสีย): <b id="actual">-</b> ช่อง</p>
-  <p>ความคลาดเคลื่อน: <b id="diff">-</b> ช่อง</p>
+  <p>นับจริง (ดี + เสีย): <b id="actual">-</b> ซอง</p>
+  <p>ความคลาดเคลื่อน: <b id="diff">-</b> ซอง</p>
   <p>% ความคลาดเคลื่อน: <b id="percent">-</b> %</p>
   <p>สถานะ: <b id="status">-</b></p>
 </div>

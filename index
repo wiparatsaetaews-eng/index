@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ตรวจสอบความคลาดเคลื่อนการนับ</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+}
+
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 10px;
+}
+
+input, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+}
+
+.result {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f0f0f0;
+}
+
+.pass { background: #c8f7c5; }
+.warn { background: #fff3b0; }
+.fail { background: #f7c5c5; }
+</style>
+</head>
+
+<body>
+
+<h2>คำนวณความคลาดเคลื่อน</h2>
+
+<label>1. จำนวนที่ผลิตได้จากหน้าจอเครื่อง (ช่อง)</label>
+<input type="number" id="machine" placeholder="เช่น 10000">
+
+<label>2. จำนวนของดีหลังแพ็ค (ช่อง)</label>
+<input type="number" id="good" placeholder="เช่น 9800">
+
+<label>3. จำนวนของเสียหลังแพ็ค (ช่อง)</label>
+<input type="number" id="waste" placeholder="เช่น 150">
+
+<button onclick="calculateDiff()">คำนวณ</button>
+<button onclick="resetForm()">Reset</button>
+
+<div id="result" class="result">
+  <p>นับจริง (ดี + เสีย): <b id="actual">-</b> ช่อง</p>
+  <p>ความคลาดเคลื่อน: <b id="diff">-</b> ช่อง</p>
+  <p>% ความคลาดเคลื่อน: <b id="percent">-</b> %</p>
+  <p>สถานะ: <b id="status">-</b></p>
+</div>
+
+<script>
+function calculateDiff() {
+  const machine = Number(document.getElementById("machine").value);
+  const good = Number(document.getElementById("good").value);
+  const waste = Number(document.getElementById("waste").value);
+
+  if (machine <= 0 || good < 0 || waste < 0) {
+    alert("กรุณากรอกข้อมูลให้ถูกต้อง");
+    return;
+  }
+
+  const actual = good + waste;
+  const diff = Math.abs(machine - actual);
+  const percent = (diff / machine) * 100;
+
+  document.getElementById("actual").innerText = actual;
+  document.getElementById("diff").innerText = diff;
+  document.getElementById("percent").innerText = percent.toFixed(2);
+
+  const box = document.getElementById("result");
+  const status = document.getElementById("status");
+  box.className = "result";
+
+  if (percent <= 0.5) {
+    box.classList.add("pass");
+    status.innerText = "ผ่าน";
+  } else if (percent <= 2) {
+    box.classList.add("warn");
+    status.innerText = "เฝ้าระวัง";
+  } else {
+    box.classList.add("fail");
+    status.innerText = "ไม่ผ่าน (ต้องสอบสวน)";
+  }
+}
+
+function resetForm() {
+  document.getElementById("machine").value = "";
+  document.getElementById("good").value = "";
+  document.getElementById("waste").value = "";
+  document.getElementById("actual").innerText = "-";
+  document.getElementById("diff").innerText = "-";
+  document.getElementById("percent").innerText = "-";
+  document.getElementById("status").innerText = "-";
+  document.getElementById("result").className = "result";
+}
+</script>
+
+</body>
+</html>
